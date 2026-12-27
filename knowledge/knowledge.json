@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "0.3.0",
+  "version": "0.3.1",
   "updated": "2026-12-27",
   "sources": [
     {
@@ -63,6 +63,15 @@
       "section": "十神對照",
       "type": "現代術數資料",
       "review_status": "搜尋摘錄；古籍校勘待完成"
+    },
+    {
+      "id": "SRC-008",
+      "title": "香港天文台：二零二六年十二月月曆",
+      "url": "https://www.hko.gov.hk/tc/gts/astron2026/files/2026cal12.pdf",
+      "section": "第1頁：12月25至31日干支；大雪12月7日10:53（UTC+8）",
+      "type": "官方天文曆表",
+      "review_status": "PDF文字及原始頁面圖像已核對",
+      "access_date": "2026-12-27"
     }
   ],
   "rules": [
@@ -249,11 +258,12 @@
       "id": "CAL-007",
       "title": "干支日錨點",
       "source_ids": [
-        "SRC-006"
+        "SRC-006",
+        "SRC-008"
       ],
       "logic": "2024-02-10 甲辰（序號40）；公曆日差取模60",
       "kind": "傳統形式規則",
-      "status": "原型可執行",
+      "status": "原型可執行；2026年12月25至31日官方曆表交叉核對通過",
       "empirical_prediction": "未建立"
     },
     {
@@ -295,6 +305,25 @@
       "kind": "應用設計",
       "status": "原型可執行",
       "empirical_prediction": "未建立"
+    },
+    {
+      "id": "CAL-008",
+      "version": "0.3.1",
+      "title": "交節近似誤差與覆核",
+      "source_ids": [
+        "SRC-002",
+        "SRC-008"
+      ],
+      "kind": "曆法驗證與風控規則（非傳統命理預測）",
+      "status": "單一官方交節樣本已實測；既有30分鐘覆核警示保留",
+      "inputs": [
+        "官方交節時間（UTC+8）",
+        "引擎交節時間（UTC）"
+      ],
+      "logic": "轉換到同一時間標準後計算模型時間減官方時間；交節附近排盤須覆核，30分鐘為既有保守提示而非經驗證的誤差上限",
+      "output": "有號時間差與覆核提醒",
+      "limitations": "單一節氣樣本不能估計全年或1900至2100年誤差；未修改曆法公式；不構成命理預測",
+      "empirical_prediction": "不適用"
     }
   ],
   "symbols": {
@@ -737,5 +766,75 @@
         "status": "現代反思設計，非古籍預測規則"
       }
     }
-  }
+  },
+  "research_updates": [
+    {
+      "id": "RES-2026-12-27-01",
+      "date": "2026-12-27",
+      "author": "ChatGPT",
+      "purpose": "手動觸發一次研究更新，供獨立審查及自動部署驗收",
+      "previous_version": "0.3.0",
+      "version": "0.3.1",
+      "sources": [
+        "SRC-008"
+      ],
+      "engine_blob_sha": "a76aeaedcf56fd3d74fcc37c6edccffcae79c61f",
+      "method": "直接執行 GitHub 最新 engine.js 的 chart/localize/terms；香港民用時間12:00；roll=0；節氣比對使用同一UTC時間標準。",
+      "day_cases": [
+        {
+          "date": "2026-12-25",
+          "expected": "癸酉",
+          "actual": "癸酉",
+          "pass": true
+        },
+        {
+          "date": "2026-12-26",
+          "expected": "甲戌",
+          "actual": "甲戌",
+          "pass": true
+        },
+        {
+          "date": "2026-12-27",
+          "expected": "乙亥",
+          "actual": "乙亥",
+          "pass": true
+        },
+        {
+          "date": "2026-12-28",
+          "expected": "丙子",
+          "actual": "丙子",
+          "pass": true
+        },
+        {
+          "date": "2026-12-29",
+          "expected": "丁丑",
+          "actual": "丁丑",
+          "pass": true
+        },
+        {
+          "date": "2026-12-30",
+          "expected": "戊寅",
+          "actual": "戊寅",
+          "pass": true
+        },
+        {
+          "date": "2026-12-31",
+          "expected": "己卯",
+          "actual": "己卯",
+          "pass": true
+        }
+      ],
+      "solar_term_case": {
+        "name": "大雪",
+        "expected": "2026-12-07T10:53:00+08:00",
+        "actual": "2026-12-07T02:49:44.470Z",
+        "signed_error_seconds": -195.53,
+        "model_boundary_before": "己亥",
+        "model_boundary_after": "庚子",
+        "interpretation": "內部月柱切換測試通過；與官方交節不同，約提前3分16秒。不是精密星曆。"
+      },
+      "limitations": "單月同一曆表的相鄰日不是七個獨立統計樣本。只驗證曆法與已選約定，不驗證吉凶或預測效度。此次僅更新知識庫，未修改運算引擎。",
+      "next": "擴展全年節月交節及跨年度、時區、23時換日案例，之後才考慮替換近似公式。"
+    }
+  ]
 }
