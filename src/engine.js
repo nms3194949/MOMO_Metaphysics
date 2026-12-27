@@ -1,6 +1,6 @@
 // 研究原型：四柱排盤與週期推演。
 import {FIRST_YEAR,SOLAR_TERMS} from "./solar-terms.js";
-export const ENGINE_VERSION="0.5.0";
+export const ENGINE_VERSION="0.6.0";
 // 使用者輸入造成的錯誤；其餘例外視為伺服器內部錯誤。
 export class InputError extends Error{}
 const DAY=86400000, mod=(x,n)=>((x%n)+n)%n;
