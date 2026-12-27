@@ -1,4 +1,4 @@
-# MOMO 人生週期羅盤｜Web v0.4.0
+# MOMO 人生週期羅盤｜Web v0.4.1
 
 私人 GitHub 主庫。原始知識庫 `knowledge/knowledge.json` 從 Library v0.3.0 移轉，保留來源、規則與研究限制。`src/` 是伺服器運算，`public/` 只放介面；不把知識庫或密鑰放進靜態資產。
 
