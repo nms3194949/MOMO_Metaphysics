@@ -18,6 +18,15 @@ jobs:
           node-version: '22'
       - name: Run engine regression tests
         run: npm test
+  live_check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check currently deployed site without credentials
+        run: node scripts/smoke.mjs https://momo-lifecompass.nms3194949.workers.dev
   deploy:
     needs: test
     runs-on: ubuntu-latest
