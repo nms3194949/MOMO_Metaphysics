@@ -15,5 +15,15 @@
       "pattern": "life.momowinwin.com",
       "custom_domain": true
     }
+  ],
+  "ratelimits": [
+    {
+      "name": "ANALYZE_LIMIT",
+      "namespace_id": "720451836",
+      "simple": {
+        "limit": 60,
+        "period": 60
+      }
+    }
   ]
 }

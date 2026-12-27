@@ -13,31 +13,36 @@ concurrency:
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '22'
-      - name: Run engine regression tests
+      - run: npm ci
+      - name: 單元、標準答案與知識庫測試
         run: npm test
-  live_check:
-    if: github.event_name != 'pull_request'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Check currently deployed site without credentials
-        run: node scripts/smoke.mjs https://momo-lifecompass.nms3194949.workers.dev
+      - name: 節氣表可重現
+        run: npm run build:terms && git diff --exit-code src/solar-terms.js
+      - name: 上線前以本機 Worker 驗收
+        env:
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          npx --no-install wrangler dev --port 8787 > /tmp/worker.log 2>&1 &
+          node scripts/smoke.mjs http://127.0.0.1:8787 || { cat /tmp/worker.log; exit 1; }
   deploy:
     needs: test
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     environment: production
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '22'
       - name: Check deployment authorization
@@ -49,20 +54,17 @@ jobs:
             echo "::error::Configure CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID in GitHub Actions secrets."
             exit 1
           fi
-      - name: Install dependencies
-        run: |
-          if [ -f package-lock.json ]; then npm ci; else npm install; fi
+      - run: npm ci
       - name: Deploy Worker
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: npx --no-install wrangler deploy
-      - name: Smoke test workers.dev
+        run: npx --no-install wrangler deploy --var "COMMIT_SHA:$GITHUB_SHA"
+      - name: 驗收 workers.dev（須為本次版本）
+        env:
+          EXPECT_COMMIT: ${{ github.sha }}
         run: node scripts/smoke.mjs https://momo-lifecompass.nms3194949.workers.dev
-      - name: Smoke test custom domain
-        run: |
-          for i in 1 2 3 4 5 6; do
-            if node scripts/smoke.mjs https://life.momowinwin.com; then exit 0; fi
-            sleep 15
-          done
-          exit 1
+      - name: 驗收正式網域（須為本次版本）
+        env:
+          EXPECT_COMMIT: ${{ github.sha }}
+        run: node scripts/smoke.mjs https://life.momowinwin.com

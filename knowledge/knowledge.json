@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "0.3.1",
+  "version": "0.3.2",
   "updated": "2026-12-27",
   "sources": [
     {
@@ -27,7 +27,7 @@
       "url": "https://www.hko.gov.hk/tc/gts/astronomy/Solar_Term.htm",
       "section": "交節時間、UTC+8",
       "type": "官方天文",
-      "review_status": "搜尋摘錄已讀；尚未取得完整年度數據",
+      "review_status": "頁面未能載入年度資料；2026 年交節改由 SRC-009 逐月核對",
       "access_date": "2026-12-27"
     },
     {
@@ -54,7 +54,8 @@
       "url": "https://www.hko.gov.hk/en/gts/astron2024/files/2024cal02.pdf",
       "section": "第1頁：2月10日甲辰；2月4日16:27立春（UTC+8）",
       "type": "官方天文",
-      "review_status": "頁面與圖像核對"
+      "review_status": "頁面與圖像核對",
+      "access_date": "2026-12-27"
     },
     {
       "id": "SRC-007",
@@ -62,7 +63,8 @@
       "url": "https://www.fatequery.site/zh-tw/wiki/bazi/ten-gods-map/",
       "section": "十神對照",
       "type": "現代術數資料",
-      "review_status": "搜尋摘錄；古籍校勘待完成"
+      "review_status": "十神對照可用；頁面沒有完整的十二地支藏干表，不足以支持 BAZ-003；古籍校勘待完成",
+      "access_date": "2026-12-27"
     },
     {
       "id": "SRC-008",
@@ -71,6 +73,24 @@
       "section": "第1頁：12月25至31日干支；大雪12月7日10:53（UTC+8）",
       "type": "官方天文曆表",
       "review_status": "PDF文字及原始頁面圖像已核對",
+      "access_date": "2026-12-27"
+    },
+    {
+      "id": "SRC-009",
+      "title": "香港天文台：二零二六年月曆（1 至 12 月）",
+      "url": "https://www.hko.gov.hk/tc/gts/astron2026/files/2026cal01.pdf",
+      "section": "各月 PDF 右側節氣欄；檔名 2026cal01 至 2026cal12，時間為 UTC+8、精度至分鐘",
+      "type": "官方天文曆表",
+      "review_status": "12 個月頁面圖像已逐一讀取",
+      "access_date": "2026-12-27"
+    },
+    {
+      "id": "SRC-010",
+      "title": "astronomia 4.3.1（VSOP87 天文演算法套件）",
+      "url": "https://www.npmjs.com/package/astronomia",
+      "section": "太陽視黃經與 ΔT",
+      "type": "計算工具",
+      "review_status": "產出之 2026 年十二節已與 SRC-009 比對，差距均在 31 秒內",
       "access_date": "2026-12-27"
     }
   ],
@@ -94,20 +114,21 @@
     },
     {
       "id": "CAL-002",
-      "version": "0.2",
+      "version": "0.3.2",
       "title": "節氣黃經",
       "source_ids": [
         "SRC-002",
-        "SRC-003"
+        "SRC-009",
+        "SRC-010"
       ],
       "kind": "天文定義",
-      "status": "定義已核對",
+      "status": "定義已核對；2026 年十二節與官方時刻相符",
       "inputs": [
         "太陽視黃經"
       ],
       "logic": "每15度一節氣，春分0度",
       "output": "節氣名稱",
-      "limitations": "實際天文時間尚需可靠星曆與跨年度驗證",
+      "limitations": "官方逐時核對僅含 2026 全年與 2024 立春；遠期時刻受 ΔT 推估影響",
       "empirical_prediction": "未建立；本規則不構成可靠人生預測"
     },
     {
@@ -148,7 +169,7 @@
     },
     {
       "id": "CAL-005",
-      "version": "0.2",
+      "version": "0.3.2",
       "title": "時支",
       "source_ids": [
         "SRC-001"
@@ -160,18 +181,18 @@
       ],
       "logic": "h=floor((hour+1)/2) mod 12；區間左閉右開",
       "output": "時支",
-      "limitations": "民用時或真太陽時、歷史時區與夏令時間待驗證",
+      "limitations": "主盤採鐘面時間；夏令、戰時時間與真太陽時以對照排法呈現",
       "empirical_prediction": "未建立；本規則不構成可靠人生預測"
     },
     {
       "id": "CAL-006",
-      "version": "0.2",
+      "version": "0.3.2",
       "title": "節月切換",
       "source_ids": [
         "SRC-002"
       ],
       "kind": "傳統形式規則",
-      "status": "候選待核",
+      "status": "已用於排盤；古籍依據待補",
       "inputs": [
         "出生瞬間",
         "12個節的交節時間"
@@ -201,13 +222,13 @@
     },
     {
       "id": "CYC-002",
-      "version": "0.2",
+      "version": "0.3.2",
       "title": "起運折算",
       "source_ids": [
         "SRC-004"
       ],
       "kind": "傳統形式規則",
-      "status": "原文已核對／現代轉換待定",
+      "status": "原文已核對；現代換算採 1 天折 1/3 年，再以 365.2425 日換算公曆日期",
       "inputs": [
         "出生與方向對應節的時間差（天）"
       ],
@@ -264,7 +285,14 @@
       "logic": "2024-02-10 甲辰（序號40）；公曆日差取模60",
       "kind": "傳統形式規則",
       "status": "原型可執行；2026年12月25至31日官方曆表交叉核對通過",
-      "empirical_prediction": "未建立"
+      "empirical_prediction": "未建立",
+      "version": "0.3.2",
+      "inputs": [
+        "當地公曆日期",
+        "換日規則"
+      ],
+      "output": "日柱",
+      "limitations": "錨點只有一個；官方核對為 2024-02-10 與 2026-12-25 至 31"
     },
     {
       "id": "BAZ-002",
@@ -275,18 +303,30 @@
       "logic": "按日主與天干五行差、陰陽同異映射",
       "kind": "傳統形式規則",
       "status": "原型可執行",
-      "empirical_prediction": "未建立"
+      "empirical_prediction": "未建立",
+      "version": "0.3.2",
+      "inputs": [
+        "日干",
+        "另一天干"
+      ],
+      "output": "十神名稱",
+      "limitations": "來源為現代二手資料；100 種組合已與獨立函式庫一致，古籍依據待補"
     },
     {
       "id": "BAZ-003",
       "title": "地支藏干",
-      "source_ids": [
-        "SRC-007"
-      ],
+      "source_ids": [],
       "logic": "通行藏干表；精確來源與不同月律流派待核",
       "kind": "傳統形式規則",
-      "status": "候選／待進一步校核",
-      "empirical_prediction": "未建立"
+      "status": "已用於排盤；來源待補",
+      "empirical_prediction": "未建立",
+      "version": "0.3.2",
+      "source_gap": true,
+      "inputs": [
+        "地支"
+      ],
+      "output": "藏干，首位為本氣",
+      "limitations": "組成與獨立函式庫的通行表一致，但尚無可引用的可靠來源；巳的次序有丙戊庚、丙庚戊兩種寫法，待核；不含月律分野日數"
     },
     {
       "id": "APP-001",
@@ -295,7 +335,14 @@
       "logic": "十神主題轉成非預測性的行動問題；不判吉凶",
       "kind": "應用設計",
       "status": "原型可執行",
-      "empirical_prediction": "未建立"
+      "empirical_prediction": "未建立",
+      "version": "0.3.2",
+      "inputs": [
+        "日主",
+        "流日天干"
+      ],
+      "output": "六大領域反思事項",
+      "limitations": "只依今日流日十神，十神併為五組主題；未參考月令、格局或大運"
     },
     {
       "id": "APP-002",
@@ -304,26 +351,69 @@
       "logic": "以查詢地民用週一至週日的中午流日作樣本；統計十神出現次數，非獨立週柱",
       "kind": "應用設計",
       "status": "原型可執行",
-      "empirical_prediction": "未建立"
+      "empirical_prediction": "未建立",
+      "version": "0.3.2",
+      "inputs": [
+        "查詢日",
+        "時區"
+      ],
+      "output": "週一至週日流日",
+      "limitations": "非古法週柱，僅為現代彙整"
     },
     {
       "id": "CAL-008",
-      "version": "0.3.1",
-      "title": "交節近似誤差與覆核",
+      "version": "0.3.2",
+      "title": "交節誤差與覆核",
       "source_ids": [
-        "SRC-002",
-        "SRC-008"
+        "SRC-008",
+        "SRC-009",
+        "SRC-010"
       ],
       "kind": "曆法驗證與風控規則（非傳統命理預測）",
-      "status": "單一官方交節樣本已實測；既有30分鐘覆核警示保留",
+      "status": "2026 年十二節全數核對",
       "inputs": [
         "官方交節時間（UTC+8）",
         "引擎交節時間（UTC）"
       ],
-      "logic": "轉換到同一時間標準後計算模型時間減官方時間；交節附近排盤須覆核，30分鐘為既有保守提示而非經驗證的誤差上限",
+      "logic": "引擎交節時刻減官方時刻，絕對值須不超過 31 秒；距交節不到 5 分鐘的排盤顯示覆核提醒",
       "output": "有號時間差與覆核提醒",
-      "limitations": "單一節氣樣本不能估計全年或1900至2100年誤差；未修改曆法公式；不構成命理預測",
+      "limitations": "官方時刻只公布到分鐘；5 分鐘為保守提醒，主要涵蓋出生時間記錄誤差",
       "empirical_prediction": "不適用"
+    },
+    {
+      "id": "CAL-009",
+      "version": "0.3.2",
+      "title": "子時換日與時干",
+      "source_ids": [],
+      "source_gap": true,
+      "kind": "傳統形式規則",
+      "status": "兩種排法已用於排盤；古籍出處待補",
+      "inputs": [
+        "當地時間",
+        "換日規則"
+      ],
+      "logic": "早晚子時：00:00 換日，23 點後日柱不換、時干由次日日干起算；23:00 換日：日柱與時干同時進入次日",
+      "output": "日柱、時柱",
+      "limitations": "流派有爭議；另有 23 點後仍以當日日干起時干的做法，本專案未採用",
+      "empirical_prediction": "未建立"
+    },
+    {
+      "id": "CAL-010",
+      "version": "0.3.2",
+      "title": "出生時間基準",
+      "source_ids": [],
+      "source_gap": true,
+      "kind": "應用設計",
+      "status": "以對照排法呈現",
+      "inputs": [
+        "出生瞬間",
+        "時區",
+        "經度（選填）"
+      ],
+      "logic": "主盤用鐘面時間；另列扣除夏令或戰時時間、以及依經度與均時差換算的真太陽時",
+      "output": "對照四柱",
+      "limitations": "夏令時間依執行環境的 IANA 時區資料；古法適用何種時間仍有爭議",
+      "empirical_prediction": "未建立"
     }
   ],
   "symbols": {
@@ -492,32 +582,32 @@
     {
       "id": "ISS-001",
       "issue": "立春或農曆新年換年",
-      "status": "open",
-      "policy": "分流派；不靜默切換"
+      "status": "decided",
+      "policy": "主盤固定採立春換年並於畫面說明；農曆新年換年未提供；古籍依據待補"
     },
     {
       "id": "ISS-002",
       "issue": "23:00或00:00換日",
-      "status": "open",
-      "policy": "保留兩種日柱及時柱；核對來源"
+      "status": "implemented",
+      "policy": "提供早晚子時與 23:00 換日兩種排法，23 點後出生一律並列；古籍出處待補（CAL-009）"
     },
     {
       "id": "ISS-003",
       "issue": "民用時、地方平太陽時或真太陽時",
-      "status": "open",
-      "policy": "保留原始出生資訊；時區資料版本化"
+      "status": "implemented",
+      "policy": "主盤用鐘面時間，並列標準時與真太陽時（CAL-010）"
     },
     {
       "id": "ISS-004",
       "issue": "日柱公曆錨點",
-      "status": "open",
-      "policy": "需獨立曆表驗證，不輸出未核實排盤"
+      "status": "resolved",
+      "policy": "錨點已由官方月曆與獨立函式庫核對，並納入自動測試"
     },
     {
       "id": "ISS-005",
       "issue": "起運折算與交運日期",
-      "status": "open",
-      "policy": "分名義年齡與日曆日期；建立邊界案例"
+      "status": "partial",
+      "policy": "方向、前兩柱與起運日已有獨立對照；年月日精確折算仍依流派待定"
     },
     {
       "id": "ISS-006",
@@ -835,6 +925,21 @@
       },
       "limitations": "單月同一曆表的相鄰日不是七個獨立統計樣本。只驗證曆法與已選約定，不驗證吉凶或預測效度。此次僅更新知識庫，未修改運算引擎。",
       "next": "擴展全年節月交節及跨年度、時區、23時換日案例，之後才考慮替換近似公式。"
+    },
+    {
+      "id": "RES-2026-12-27-02",
+      "date": "2026-12-27",
+      "author": "Claude",
+      "purpose": "依獨立審查修正排盤、節氣、來源標示與測試",
+      "previous_version": "0.3.1",
+      "version": "0.3.2",
+      "sources": [
+        "SRC-009",
+        "SRC-010"
+      ],
+      "method": "以完整 VSOP87 重算 1898 至 2113 年十二節；逐月讀取天文台 2026 年月曆核對；四柱、大運、十神、藏干以 lunar_python 1.5.1 產生固定答案",
+      "limitations": "只驗證曆法與所選排盤約定；未核對古籍原文；不驗證吉凶或預測效度",
+      "next": "補 CAL-006、CAL-009、BAZ-003、CYC-001 的古籍卷次與原文，見交辦文件"
     }
   ]
 }
