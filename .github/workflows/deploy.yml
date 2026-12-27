@@ -2,11 +2,13 @@ name: Test and deploy LifeCompass
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: lifecompass-production
+  group: ${{ github.event_name == 'pull_request' && format('lifecompass-pr-{0}', github.event.number) || 'lifecompass-production' }}
   cancel-in-progress: false
 jobs:
   test:
@@ -19,6 +21,7 @@ jobs:
       - name: Run engine regression tests
         run: npm test
   live_check:
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -29,6 +32,7 @@ jobs:
         run: node scripts/smoke.mjs https://momo-lifecompass.nms3194949.workers.dev
   deploy:
     needs: test
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment: production
     steps:
