@@ -1,5 +1,7 @@
 import knowledge from "../knowledge/knowledge.json";
 import {analyze,validate,ENGINE_VERSION,InputError} from "./engine.js";
+import advice from "../knowledge/advice.json";
+import {reading} from "./reading.js";
 import {today,result} from "./blind.js";
 const MAX_BODY=4096,headers={"Cache-Control":"no-store"};
 const fail=(status,error)=>Response.json({error},{status,headers});
@@ -13,7 +15,7 @@ async function readBody(request){
  return new TextDecoder().decode(all);
 }
 const routes={
- "/api/analyze":input=>analyze(knowledge,input),
+ "/api/analyze":input=>{const a=analyze(knowledge,input);return {...a,reading:reading(knowledge,advice,a)};},
  "/api/blind/today":input=>today(knowledge,input,Date.now()),
  "/api/blind/result":input=>result(knowledge,input,Date.now())
 };
